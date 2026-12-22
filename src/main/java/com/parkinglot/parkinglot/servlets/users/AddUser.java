@@ -1,4 +1,4 @@
-package com.parkinglot.parkinglot.servlets;
+package com.parkinglot.parkinglot.servlets.users;
 
 import com.parkinglot.parkinglot.ejb.UsersBean;
 import jakarta.inject.Inject;
@@ -16,9 +16,9 @@ public class AddUser extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("userGroups", new String[] {"READ_CARS", "WRITE_CARS", "READ_USERS", "WRITE_USERS"});
+        request.setAttribute("userGroups", UsersBean.USER_GROUPS);
         request.setAttribute("activePage", "Users");
-        request.getRequestDispatcher("/WEB-INF/pages/addUser.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/users/addUser.jsp").forward(request, response);
     }
 
     @Override

@@ -1,4 +1,4 @@
-package com.parkinglot.parkinglot.servlets;
+package com.parkinglot.parkinglot.servlets.cars;
 
 import com.parkinglot.parkinglot.common.CarDto;
 import com.parkinglot.parkinglot.ejb.CarsBean;
@@ -23,7 +23,7 @@ public class AddCarPhoto extends HttpServlet {
         request.setAttribute("car", car);
 
         request.setAttribute("activePage", "Cars");
-        request.getRequestDispatcher("/WEB-INF/pages/addCarPhoto.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/addCarPhoto.jsp").forward(request, response);
     }
 
     @Override

@@ -80,6 +80,11 @@ public class CarsBean {
         }
     }
 
+    public long countCars() {
+        LOG.info("countCars");
+        return entityManager.createQuery("SELECT COUNT(c) FROM Car c", Long.class).getSingleResult();
+    }
+
     public void addPhotoToCar(Long carId, String filename, String fileType, byte[] fileContent) {
         LOG.info("addPhotoToCar");
         CarPhoto photo = new CarPhoto();
